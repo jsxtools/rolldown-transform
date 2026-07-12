@@ -1,0 +1,6 @@
+{
+	"$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+	"entry": ["test/runtime/*.test.js", "test/types/**/*.ts"],
+	"project": ["src/**/*.ts", "benchmark/**/*.js", "test/**/*.{js,ts}"],
+	"treatConfigHintsAsErrors": true
+}

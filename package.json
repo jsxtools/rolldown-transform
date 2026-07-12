@@ -1,0 +1,62 @@
+{
+	"name": "@jsxtools/rolldown-transform",
+	"description": "Write Rolldown transform hooks that also work in Vite and Rollup",
+	"version": "0.1.0",
+	"type": "module",
+	"exports": {
+		".": "./dist/rolldown-transform.js",
+		"./package.json": "./package.json"
+	},
+	"main": "./dist/rolldown-transform.js",
+	"types": "./dist/rolldown-transform.d.ts",
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"keywords": [
+		"bundler",
+		"plugin",
+		"rolldown",
+		"rollup",
+		"transform",
+		"vite"
+	],
+	"scripts": {
+		"benchmark": "node benchmark/transform.js",
+		"build": "tsc --project tsconfig.json",
+		"check": "npm run clean:build && npm run lint && npm run lint:knip && npm run lint:package && npm run format:check && npm run test && npm run test:types",
+		"clean": "node -e \"require('node:fs').rmSync('dist', { force: true, recursive: true })\"",
+		"clean:build": "npm run clean && npm run build",
+		"format": "biome check --write . && dprint fmt",
+		"format:check": "dprint check",
+		"lint": "biome check .",
+		"lint:knip": "knip",
+		"lint:package": "publint",
+		"prepack": "npm run check",
+		"test": "node --test test/runtime/*.test.js",
+		"test:types": "tsc --project tsconfig.test.json",
+		"watch": "tsc --project tsconfig.json --watch"
+	},
+	"author": "Jonathan Neal <jonathantneal@hotmail.com> (https://jonneal.dev)",
+	"license": "MIT-0",
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"dependencies": {
+		"rolldown": "^1.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.3",
+		"dprint": "0.55.1",
+		"knip": "^6.26.0",
+		"publint": "0.3.21",
+		"rollup": "4.62.2",
+		"typescript": "7.0.2",
+		"vite6": "npm:vite@^6.4.3",
+		"vite7": "npm:vite@^7.3.6",
+		"vite8": "npm:vite@^8.1.4"
+	}
+}
